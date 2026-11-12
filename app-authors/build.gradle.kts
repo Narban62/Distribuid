@@ -26,8 +26,10 @@ dependencies {
     implementation("io.quarkus:quarkus-arc")
     //REST
     implementation("io.quarkus:quarkus-rest")
-    //JSON B
     implementation("io.quarkus:quarkus-rest-jsonb")
+    //JSON B
+    implementation("io.quarkus:quarkus-hibernate-orm")
+    implementation("io.quarkus:quarkus-jdbc-postgresql")
 
 }
 
