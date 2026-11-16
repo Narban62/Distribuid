@@ -11,7 +11,7 @@ import java.util.List;
 @Transactional
 public class AuthorRepository implements PanacheRepositoryBase<Author, Integer> {
  public List<Author> findByBook(String isbn){
-     var sql = "selec o.author from BookAuthor o where o.id.bookIsbn=?1";
+     var sql = "select o.author from BookAuthor o where o.id.bookIsbn=?1";
      return  this.find(sql,isbn).list();
  }
 }

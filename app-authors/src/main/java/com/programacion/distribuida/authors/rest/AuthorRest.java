@@ -6,11 +6,9 @@ import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
-import lombok.Getter;
-
 import java.awt.*;
 import java.util.List;
-import java.util.Optional;
+
 
 @Path("/authors")
 @Produces(MediaType.APPLICATION_JSON)
@@ -24,19 +22,29 @@ public class AuthorRest {
     }
     @GET
     public List<Author> getAll(){
-        return authorRepository.listall();
+        return authorRepository.listAll();
     }
+
+//    @GET
+//    @Path("/{id}")
+//    public Response getById(@PathParam("id") Integer id) {
+//        return authorRepository.findByOptional(id)
+//                .map(Response::ok)
+//                .orElse(Response.status(Response.Status.NOT_FOUND));
+//    }
 
     @GET
     @Path("/{id}")
     public Response getById(@PathParam("id") Integer id) {
-        return authorRepository.findByOptional(id)
-                .map(Response::ok)
-                .orElse(Response.status(Response.Status.NOT_FOUND));
+        return authorRepository.findByIdOptional(id)
+                .map(author -> Response.ok(author).build())
+                .orElse(Response.status(Response.Status.NOT_FOUND).build());
     }
+
+
     @GET
     @Path("/find/{isbn}")
-    public List<Author> findByBook(@PathParam("isdn") String isbn){
+    public List<Author> findByBook(@PathParam("isbn") String isbn){
         return authorRepository.findByBook(isbn);
     }
 

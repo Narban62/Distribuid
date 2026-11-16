@@ -6,11 +6,8 @@ import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
-import lombok.Getter;
 
-import java.awt.*;
 import java.util.List;
-import java.util.Optional;
 
 @Path("/books")
 @Produces(MediaType.APPLICATION_JSON)
