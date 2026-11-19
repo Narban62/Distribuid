@@ -17,6 +17,7 @@ public class Author {
     private Integer id;
     @Column(name = "name")
     private String name;
+    private String direction;
 
 
 }

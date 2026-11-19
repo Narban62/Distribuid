@@ -1,25 +1,22 @@
 package com.programacion.distribuida.authors.dtos;
 
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
-import lombok.Value;
+import lombok.*;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.List;
 
 @Getter
 @Setter
 @ToString
-@Value
+@Builder
 public class BookDto implements Serializable {
     private String isbn;
     private String title;
-    private  String price;
+    private BigDecimal price;
 
     private Integer inventorySold;
-    private Integer inventrorySuplied;
-
+    private Integer inventorySupplied;
 
     private List<AuthorDto> authors;
 

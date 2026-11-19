@@ -9,7 +9,7 @@ import java.util.List;
 
 @ApplicationScoped
 @Transactional
-public class BookRepository implements PanacheRepositoryBase<Book, Integer> {
+public class BookRepository implements PanacheRepositoryBase<Book, String> {
  public List<Book> findByBook(String isbn){
      var sql = "selec o.author from BookAuthor o where o.id.bookIsbn=?1";
      return  this.find(sql,isbn).list();

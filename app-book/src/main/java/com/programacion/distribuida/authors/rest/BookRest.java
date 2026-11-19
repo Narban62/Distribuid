@@ -1,7 +1,9 @@
 package com.programacion.distribuida.authors.rest;
 
 import com.programacion.distribuida.authors.db.Book;
+import com.programacion.distribuida.authors.dtos.BookDto;
 import com.programacion.distribuida.authors.repo.BookRepository;
+import com.programacion.distribuida.authors.services.interfaces.BookService;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
@@ -13,29 +15,23 @@ import java.util.List;
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 public class BookRest {
-    final BookRepository bookRepository;
+    final BookService bookService;
 
     @Inject
-    public BookRest( BookRepository bookRepository){
-        this.bookRepository = bookRepository;
+    public BookRest( BookService bookService){
+        this.bookService = bookService;
     }
     @GET
-    public List<Book> findAll(){
-        return bookRepository.listall();
+    public List<BookDto> findAll(){
+        return bookService.findAll();
     }
 
     @GET
     @Path("/{id}")
-    public Response getById(@PathParam("id") Integer id) {
-        return bookRepository.findByOptional(id)
+    public Response getById(@PathParam("id") String isbn) {
+        return bookService.findByOptional(isbn)
                 .map(Response::ok)
                 .orElse(Response.status(Response.Status.NOT_FOUND))
                 .build();
     }
-    @GET
-    @Path("/find/{isbn}")
-    public List<Author> findByBook(@PathParam("isdn") String isbn){
-        return authorRepository.findByBook(isbn);
-    }
-
 }

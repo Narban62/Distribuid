@@ -14,14 +14,13 @@ import java.math.BigDecimal;
 @ToString
 public class Book {
     @Id
-    private Integer isbn;
+    private String isbn;
+
     private String title;
+
     private BigDecimal price;
 
     @OneToOne(mappedBy = "book")
-     inventory
-
-
-
-
+    @ToString.Exclude
+    private Inventory inventory;
 }
