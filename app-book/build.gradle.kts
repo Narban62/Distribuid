@@ -34,6 +34,9 @@ dependencies {
     implementation("io.quarkus:quarkus-hibernate-orm-panache")
     implementation("io.quarkus:quarkus-jdbc-postgresql")
 
+    //Service discovery
+    implementation("io.smallrye.reactive:smallrye-mutiny-vertx-consul-client")
+
 }
 
 tasks.withType<JavaCompile> {
