@@ -36,6 +36,11 @@ dependencies {
 
     //Service discovery
     implementation("io.smallrye.reactive:smallrye-mutiny-vertx-consul-client")
+    implementation("io.smallrye.stork:stork-service-discovery-static-list:3.0.3")
+
+    //load balancer
+    implementation("io.quarkus:quarkus-smallrye-stork")
+
 
 }
 

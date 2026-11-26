@@ -1,12 +1,15 @@
 package com.programacion.distribuida.authors.rest;
 
+import io.vertx.core.Vertx;
+import io.vertx.ext.consul.ConsulClient;
+import io.vertx.ext.consul.ConsulClientOptions;
+import io.vertx.ext.consul.Service;
+import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import org.eclipse.microprofile.config.Config;
 import org.eclipse.microprofile.config.ConfigProvider;
-import org.eclipse.microprofile.config.inject.ConfigProperties;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
-
 import java.util.Optional;
 
 @Path("/config")
@@ -16,6 +19,10 @@ public class TestConfigRest {
 
     @ConfigProperty(name = "app.name")
     String diAppname;
+
+    @Inject
+    Vertx vertx;
+
 
     @GET
     public String test(){
@@ -38,5 +45,31 @@ public class TestConfigRest {
             System.out.println("app.title=--");
         }
         return "";
+    }
+
+
+
+    @GET
+    @Path("/test2")
+    public String test2(){
+        ConsulClientOptions options = new ConsulClientOptions()
+            .setHost("127.0.0.1")
+            .setPort(8500);
+        ConsulClient client = ConsulClient.create(vertx,options);
+        var response = client.catalogServiceNodes("app-authors");
+
+        response.onComplete(it -> {
+            if (it.succeeded()) {
+                System.out.println("modify index: " + it.result().getList());
+                for (Service service : it.result().getList()) {
+                    System.out.println("Service node: " + service.getNode());
+                    System.out.println("Service address: " + service.getAddress());
+                    System.out.println("Service port: " + service.getPort());
+                }
+            } else {
+                it.cause().printStackTrace();
+            }
+        });
+        return "buenas";
     }
 }
