@@ -1,0 +1,28 @@
+nov 30, 2026 7:51:54 A. M. org.jboss.logmanager.JBossLoggerFinder getLogger
+ERROR: The LogManager accessed before the "java.util.logging.manager" system property was set to "org.jboss.logmanager.LogManager". Results may be unexpected.
+nov 30, 2026 7:51:54 A. M. io.quarkus.bootstrap.BootstrapAppModelFactory resolveAppModelForWorkspace
+WARN: Unable to locate the maven project on the filesystem
+nov 30, 2026 7:51:54 A. M. io.quarkus.deployment.dev.DevModeMain start
+ERROR: Quarkus dev mode failed to start
+io.quarkus.bootstrap.BootstrapException: Failed to create the application model for null
+	at io.quarkus.bootstrap.BootstrapAppModelFactory.resolveAppModelForWorkspace(BootstrapAppModelFactory.java:278)
+	at io.quarkus.bootstrap.BootstrapAppModelFactory.resolveAppModel(BootstrapAppModelFactory.java:219)
+	at io.quarkus.bootstrap.app.QuarkusBootstrap.bootstrap(QuarkusBootstrap.java:140)
+	at io.quarkus.deployment.dev.DevModeMain.start(DevModeMain.java:105)
+	at io.quarkus.deployment.dev.DevModeMain.main(DevModeMain.java:68)
+Caused by: io.quarkus.bootstrap.BootstrapException: Failed to determine the Maven artifact associated with the application /home/labcom/Documentos/Distribuida/progra_distribuida/app-authors
+	at io.quarkus.bootstrap.BootstrapAppModelFactory.resolveAppModelForWorkspace(BootstrapAppModelFactory.java:240)
+	... 4 more
+
+Exception in thread "main" java.lang.RuntimeException: io.quarkus.bootstrap.BootstrapException: Failed to create the application model for null
+	at io.quarkus.deployment.dev.DevModeMain.start(DevModeMain.java:112)
+	at io.quarkus.deployment.dev.DevModeMain.main(DevModeMain.java:68)
+Caused by: io.quarkus.bootstrap.BootstrapException: Failed to create the application model for null
+	at io.quarkus.bootstrap.BootstrapAppModelFactory.resolveAppModelForWorkspace(BootstrapAppModelFactory.java:278)
+	at io.quarkus.bootstrap.BootstrapAppModelFactory.resolveAppModel(BootstrapAppModelFactory.java:219)
+	at io.quarkus.bootstrap.app.QuarkusBootstrap.bootstrap(QuarkusBootstrap.java:140)
+	at io.quarkus.deployment.dev.DevModeMain.start(DevModeMain.java:105)
+	... 1 more
+Caused by: io.quarkus.bootstrap.BootstrapException: Failed to determine the Maven artifact associated with the application /home/labcom/Documentos/Distribuida/progra_distribuida/app-authors
+	at io.quarkus.bootstrap.BootstrapAppModelFactory.resolveAppModelForWorkspace(BootstrapAppModelFactory.java:240)
+	... 4 more

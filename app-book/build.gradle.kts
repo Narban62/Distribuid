@@ -40,6 +40,7 @@ dependencies {
 
     //load balancer
     implementation("io.quarkus:quarkus-smallrye-stork")
+    implementation("io.smallrye.stork:stork-service-discovery-static-list")
 
 
 }
