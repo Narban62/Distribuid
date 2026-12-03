@@ -24,6 +24,7 @@ dependencies {
     implementation(enforcedPlatform("io.quarkus.platform:quarkus-bom:$quarkusVersion"))
     //CDI
     implementation("io.quarkus:quarkus-arc")
+
     //REST
     implementation("io.quarkus:quarkus-rest")
     implementation("io.quarkus:quarkus-rest-client-jsonb")
@@ -37,10 +38,11 @@ dependencies {
     //Service discovery
     implementation("io.smallrye.reactive:smallrye-mutiny-vertx-consul-client")
     implementation("io.smallrye.stork:stork-service-discovery-static-list:3.0.3")
+    implementation("io.quarkus:quarkus-jackson")
 
     //load balancer
     implementation("io.quarkus:quarkus-smallrye-stork")
-    implementation("io.smallrye.stork:stork-service-discovery-static-list")
+    implementation("io.smallrye.stork:stork-service-discovery-consul")
 
 
 }
