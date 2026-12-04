@@ -7,7 +7,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 @Entity
-@Table(name = "inventario")
+@Table(name = "inventory")
 @Getter
 @Setter
 @ToString
@@ -25,4 +25,5 @@ public class Inventory {
     private Book book;
     private Integer sold;
     private Integer supplied;
+    private Integer version;
 }

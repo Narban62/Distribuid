@@ -6,7 +6,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 @Entity
-@Table(name = "book_authors")
+@Table(name = "books_authors")
 @Getter
 @Setter
 @ToString
